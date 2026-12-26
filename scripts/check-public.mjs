@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 const C=createRequire(import.meta.url)('../atlas/core.js');
 const {pageMetadata}=createRequire(import.meta.url)('../atlas/metadata.js');
 import {out} from './build-public.mjs';
+import {INDEXNOW_KEY} from './indexnow.mjs';
 async function list(dir){const all=[];for(const item of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,item.name);if(item.isDirectory())all.push(...await list(file));else all.push(file);}return all;}
 const context={window:{}};vm.runInNewContext(await readFile(resolve(out,'atlas/data.js'),'utf8'),context);const data=context.window.ATLAS_DATA;
 const files=await list(out),errors=[];let links=0;
@@ -48,10 +49,12 @@ for(let id=1;id<=42;id++){
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>');
 const expectedPages=[...data.questions.map(q=>({path:C.questionPath(q.id),...data.seo.questions[q.id]})),...Object.entries(data.seo.routes).filter(([path])=>!path.includes('#')).map(([path,item])=>({path,...item}))];
 for(const item of expectedPages){
- const html=await readFile(resolve(out,'.'+item.path,'index.html'),'utf8'),title=item.title+' — The42laws';
+ const html=await readFile(resolve(out,'.'+item.path,'index.html'),'utf8'),title=C.pageTitle(item.title);
+ if(title.length>60||item.description.length>160)errors.push(item.path+': title or description likely truncated in results');
  if(decode(html.match(/<title>(.*?)<\/title>/s)?.[1]||'')!==title)errors.push(item.path+': title differs from editorial registry');
  for(const key of ['description','og:description','twitter:description']){const values=[...html.matchAll(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`,'g'))];if(values.length!==1||decode(values[0][1])!==item.description)errors.push(item.path+': '+key+' differs from editorial registry');}
  for(const key of ['og:title','twitter:title'])if(decode(html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1]||'')!==title)errors.push(item.path+': '+key+' mismatch');
+ for(const [,href] of html.matchAll(/href="([^"]+)"/g))if(!/^https?:/.test(href)&&/(?:^|\/)index\.html(?:[?#]|$)/.test(href))errors.push(item.path+': internal link goes through a redirect '+href);
  if(/href="(?:\/)?dossiers\/\d+\//.test(html))errors.push(item.path+': internal link still uses an old numeric address');
 }
 const manifest=JSON.parse(await readFile(resolve(out,'publication.json'),'utf8'));
@@ -66,13 +69,15 @@ if(manifest.baseURL){
  const sitemap=await readFile(resolve(out,'sitemap.xml'),'utf8');
  const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  if(new Set(urls).size!==urls.length)errors.push('Sitemap contains duplicate URLs');
+ for(const q of data.questions.filter(q=>q.researched))if(!sitemap.includes(`<loc>${new URL(C.questionPath(q.id),manifest.baseURL).href}</loc><lastmod>${q.learning.revised}</lastmod>`))errors.push('Sitemap revision date missing or different from the dossier: '+q.id);
+ for(const [,date] of sitemap.matchAll(/<lastmod>([^<]*)<\/lastmod>/g))if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>new Date().toISOString().slice(0,10))errors.push('Invalid sitemap date: '+date);
  for(const url of urls){const path=new URL(url).pathname,html=await readFile(resolve(out,'.'+path,'index.html'),'utf8');
   if((html.match(/<h1[ >]/g)||[]).length!==1)errors.push(path+': expected one static H1');
   if(!html.includes('content="index,follow"'))errors.push(path+': sitemap page is not indexable');
   if(!html.includes(`rel="canonical" href="${url}"`))errors.push(path+': canonical differs from sitemap');
   const schemas=[...html.matchAll(/<script type="application\/ld\+json" id="atlas-structured-data">(.*?)<\/script>/gs)];
   if(schemas.length!==1){errors.push(path+': expected one structured-data graph');continue;}
-  try{const graph=JSON.parse(schemas[0][1])['@graph'];const page=graph.find(p=>p['@id'].endsWith('#webpage'));if(page.url!==url)errors.push(path+': schema URL mismatch');const crumb=graph.find(p=>p['@type']==='BreadcrumbList');if(crumb&&!html.includes('aria-label="Fil d’Ariane"'))errors.push(path+': missing visible breadcrumbs');}catch{errors.push(path+': invalid structured JSON');}
+  try{const graph=JSON.parse(schemas[0][1])['@graph'];const page=graph.find(p=>p['@id'].endsWith('#webpage'));if(page.url!==url)errors.push(path+': schema URL mismatch');if(!graph.some(p=>p['@type']==='Organization'))errors.push(path+': missing publisher');const article=graph.find(p=>p['@type']==='Article');if(!!article!==!!C.questionId(path))errors.push(path+': unexpected article markup');if(article&&!article.citation?.length)errors.push(path+': article without citation');if(article)for(const text of [article.creditText,article.dateModified,...(article.citation||[]).map(c=>c.url).filter(Boolean)])if(!decode(html.replace(/<script[\s\S]*?<\/script>/g,'')).includes(text))errors.push(path+': article markup not visible on the page: '+text);const crumb=graph.find(p=>p['@type']==='BreadcrumbList');if(crumb&&!html.includes('aria-label="Fil d’Ariane"'))errors.push(path+': missing visible breadcrumbs');}catch{errors.push(path+': invalid structured JSON');}
   const main=html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1]||'';
   if(main.replace(/<[^>]*>/g,'').trim().length<100)errors.push(path+': missing static content');
  }
@@ -81,6 +86,13 @@ if(manifest.baseURL){
  for(const q of data.questions)if(sitemap.includes(C.questionPath(q.id))!==q.researched)errors.push('Sitemap research status mismatch: '+q.id);
 }
 const socialImage=await readFile(resolve(out,'atlas/brand-share-black-hole.png'));
+// Chaque dossier et chaque laboratoire publie sa propre carte de partage.
+const cards=[...data.questions.map(q=>[C.questionPath(q.id),C.shareCard(q.id)]),...data.labs.map(l=>[`/${l.id}/`,C.shareCard(l.id)])];
+for(const [path,card] of cards){const image=await readFile(resolve(out,'.'+card)).catch(()=>null);
+ if(!image||image.toString('hex',0,8)!=='89504e470d0a1a0a'||image.readUInt32BE(16)!==1200||image.readUInt32BE(20)!==630)errors.push(path+': share card must be a 1200 × 630 PNG');
+ if(manifest.baseURL){const html=await readFile(resolve(out,'.'+path,'index.html'),'utf8'),url=new URL(card,manifest.baseURL).href;for(const marker of [`property="og:image" content="${url}"`,`name="twitter:image" content="${url}"`])if(!html.includes(marker))errors.push(path+': expected its own share card');}
+}
+if((await readFile(resolve(out,INDEXNOW_KEY+'.txt'),'utf8').catch(()=>''))!==INDEXNOW_KEY)errors.push('IndexNow key file missing');
 if(socialImage.toString('hex',0,8)!=='89504e470d0a1a0a'||socialImage.readUInt32BE(16)!==1200||socialImage.readUInt32BE(20)!==630)errors.push('Black-hole social image must be a 1200 × 630 PNG');
 if(manifest.baseURL){
  const home=await readFile(resolve(out,'index.html'),'utf8'),imageURL=new URL('atlas/brand-share-black-hole.png',manifest.baseURL).href;

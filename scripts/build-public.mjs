@@ -3,13 +3,14 @@ import {resolve,dirname,extname,relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-const {pageMetadata,headMarkup,breadcrumbs}=createRequire(import.meta.url)('../atlas/metadata.js');
+const {pageMetadata,headMarkup,breadcrumbs,shareImage}=createRequire(import.meta.url)('../atlas/metadata.js');
 const {page:legalPage}=createRequire(import.meta.url)('../atlas/legal.js');
-const {canonicalHref,questionPath}=createRequire(import.meta.url)('../atlas/core.js');
+const {canonicalHref,questionPath,pageTitle}=createRequire(import.meta.url)('../atlas/core.js');
 const {create:publicViews}=createRequire(import.meta.url)('../atlas/public-views.js');
 const {fullDocument}=createRequire(import.meta.url)('../atlas/dossier.js');
 import {buildBlackHole} from './build-black-hole.mjs';
 import {build,root,renderMarkdown} from './build-atlas.mjs';
+import {INDEXNOW_KEY} from './indexnow.mjs';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const out=resolve(root,'build/public');
 // Fichiers conservés dans le dépôt (maîtres, sources SVG) mais référencés par aucune page.
@@ -62,12 +63,12 @@ export async function buildPublic(siteURL=process.env.SITE_URL||''){
  async function copy(path){const from=resolve(root,path),to=resolve(out,path);await mkdir(dirname(to),{recursive:true});await copyFile(from,to);}
  for(const f of ['index.html','favicon.ico','METHODE.md','QUESTIONS.md'])await copy(f);
  // Explicit public folders only. Runtime assets and research Markdown are public content.
- for(const folder of ['atlas','atlas/dossiers','atlas/chunks','atlas/lab-art','atlas/art','neutrino','antimatiere','photon','temps','navier-stokes','relativite','trou-noir','questions','sources','notes']){
+ for(const folder of ['atlas','atlas/dossiers','atlas/chunks','atlas/lab-art','atlas/art','atlas/share','neutrino','antimatiere','photon','temps','navier-stokes','relativite','trou-noir','questions','sources','notes']){
   let files=[];try{files=await readdir(resolve(root,folder),{withFileTypes:true});}catch(e){if(e.code==='ENOENT')continue;throw e;}
   for(const f of files){const path=folder+'/'+f.name;if(f.isFile()&&/\.(html|css|js|svg|png|md)$/.test(f.name)&&!UNPUBLISHED.has(path)&&!(folder==='notes'&&f.name.endsWith('.md')))await copy(path);}
  }
- const head=(title,description,path,robots='index,follow')=>{const editorial=data.seo.routes[path];return headMarkup({title:editorial?editorial.title+' — The42laws':title,description:editorial?.description||description,path,robots},base,esc);};
- for(const path of ['index.html',...data.labs.map(l=>l.url)]){const target=resolve(out,path);let html=await readFile(target,'utf8');let title=html.match(/<title>(.*?)<\/title>/s)?.[1]||'The42laws';const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'Un atlas du réel.';const publicPath=path==='index.html'?'/':'/'+path.replace(/index\.html$/,'');if(data.seo.routes[publicPath])title=data.seo.routes[publicPath].title+' — The42laws';html=stripMetadata(html).replace(/<title>.*?<\/title>/s,`<title>${esc(title)}</title>`).replace('</head>',head(title,description,publicPath)+'</head>');if(path!=='index.html'){const crumbs=`<nav class="seo-breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><a href="/laboratoires/">Laboratoires</a><span>${title.replace(/ — The42laws$/,'')}</span></nav>`;html=html.replace(/<main([^>]*)>/,`<main$1>${crumbs}`);}await writeFile(target,html);}
+ const head=(title,description,path,robots='index,follow')=>{const editorial=data.seo.routes[path];const lab=data.labs.find(l=>path==='/'+l.id+'/');return headMarkup({title:editorial?pageTitle(editorial.title):title,description:editorial?.description||description,path,robots,...(lab?{image:shareImage(lab.id,'Laboratoire '+lab.title,editorial?.imageAlt)}:{})},base,esc);};
+ for(const path of ['index.html',...data.labs.map(l=>l.url)]){const target=resolve(out,path);let html=await readFile(target,'utf8');let title=html.match(/<title>(.*?)<\/title>/s)?.[1]||'The42laws';const description=html.match(/<meta name="description" content="([^"]*)"/)?.[1]||'Un atlas du réel.';const publicPath=path==='index.html'?'/':'/'+path.replace(/index\.html$/,'');if(data.seo.routes[publicPath])title=pageTitle(data.seo.routes[publicPath].title);html=stripMetadata(html).replace(/<title>.*?<\/title>/s,`<title>${esc(title)}</title>`).replace('</head>',head(title,description,publicPath)+'</head>');if(path!=='index.html'){const crumbs=`<nav class="seo-breadcrumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a><a href="/laboratoires/">Laboratoires</a><span>${title.replace(/ — The42laws$/,'')}</span></nav>`;html=html.replace(/<main([^>]*)>/,`<main$1>${crumbs}`);}await writeFile(target,html);}
  const shell=await readFile(resolve(root,'index.html'),'utf8');
  const documents=data.questions.map(q=>({path:questionPath(q.id).slice(1),meta:pageMetadata(data,['question',String(q.id)]),body:fullDocument(q,data),researched:q.researched,dossier:q.researched?q.id:null}));
  const views=publicViews(data);
@@ -87,11 +88,14 @@ export async function buildPublic(siteURL=process.env.SITE_URL||''){
   await writeFile(target,html);
  }
  const footer=shell.match(/<footer class="t42-footer"[\s\S]*?<\/footer>/)?.[0]||'';
+ // Date de dernière révision réelle, déclarée par la page elle-même. Aucune date de build pour les autres pages.
+ const revisions=new Map(documents.filter(d=>d.researched&&d.meta?.question).map(d=>[d.path,d.meta.updated]));
  for(const note of NOTES){
   const editorial=data.seo.routes[note.path];if(!editorial)throw Error('SEO metadata missing for '+note.path);
   const md=await readFile(resolve(root,note.file),'utf8'),heading=md.match(/^# (.+)$/m)?.[1]||editorial.title;
   const revised=[...md.matchAll(/^- (\d{4}-\d{2}-\d{2})/gm)].map(m=>m[1]).sort().at(-1);
-  const meta={title:editorial.title+' — The42laws',description:editorial.description,path:note.path,robots:'index,follow',label:editorial.title,updated:revised};
+  const meta={title:pageTitle(editorial.title),description:editorial.description,path:note.path,robots:'index,follow',label:editorial.title,updated:revised};
+  revisions.set(note.path.slice(1),revised);
   const {html:content}=renderMarkdown(md.replace(/^# .+\n+/,''),note.file);
   const crumbs=`<nav class="seo-breadcrumbs" aria-label="Fil d’Ariane">${breadcrumbs(meta).map((item,i,all)=>i===all.length-1?`<span>${esc(item.name)}</span>`:`<a href="${item.path}">${esc(item.name)}</a>`).join('')}</nav>`;
   const icons='<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/atlas/favicon-42-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/atlas/favicon-42-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/atlas/favicon-42-180.png">';
@@ -102,7 +106,9 @@ export async function buildPublic(siteURL=process.env.SITE_URL||''){
  await writeFile(resolve(out,'404.html'),'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page introuvable — The42laws</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#101115"><link rel="stylesheet" href="/atlas/style.css"><link rel="stylesheet" href="/atlas/brand.css"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/atlas/favicon-42-48.png"><link rel="icon" type="image/png" sizes="32x32" href="/atlas/favicon-42-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/atlas/favicon-42-180.png"></head><body class="brand-error"><main><img src="/atlas/favicon-42-180.png" width="64" height="64" alt=""><span class="eyebrow">THE42LAWS / 404</span><h1>Reprenons le fil.</h1><p>Cette page n’existe pas.</p><a class="button primary" href="'+esc(base||'/')+'">Retour à l’atlas</a></main></body></html>');
  const routes=[...new Set([...data.labs.map(l=>l.url.replace('index.html','')),...documents.filter(d=>d.researched).map(d=>d.path),...NOTES.map(n=>n.path.slice(1))])];
  await writeFile(resolve(out,'robots.txt'),'User-agent: *\nAllow: /\n'+(base?'Sitemap: '+new URL('sitemap.xml',base).href+'\n':''));
- if(base)await writeFile(resolve(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+esc(new URL(r,base).href)+'</loc></url>').join('')+'</urlset>');
+ if(base)await writeFile(resolve(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>'+esc(new URL(r,base).href)+'</loc>'+(/^\d{4}-\d{2}-\d{2}$/.test(revisions.get(r)||'')?'<lastmod>'+revisions.get(r)+'</lastmod>':'')+'</url>').join('')+'</urlset>');
+ // Preuve de propriété demandée par IndexNow (scripts/indexnow.mjs) : cette clé est publique par conception.
+ await writeFile(resolve(out,INDEXNOW_KEY+'.txt'),INDEXNOW_KEY);
  await writeFile(resolve(out,'_headers'),'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n');
  const redirects=[];
  for(const q of data.questions){

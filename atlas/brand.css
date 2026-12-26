@@ -578,3 +578,10 @@ a.cite,.cite-sample{display:inline-block;font:600 .74em/1.5 ui-monospace,SFMono-
 .trail-idea b{font-weight:600;color:#c4f58b}
 @media(max-width:700px){.trail:before{left:17px}.trail-step{grid-template-columns:38px 64px minmax(0,1fr);gap:12px}.trail-n{width:38px;height:38px;font-size:12px}.trail-art{width:64px;height:64px}.trail-step>.button{grid-column:3;justify-self:start}.trail-body h2{font-size:19px}.inspector-head{grid-template-columns:72px minmax(0,1fr)}.inspector-head img{width:72px;height:90px}}
 @media(prefers-reduced-motion:reduce){.definition-card{transition:none}}
+/* Dossier : renvois vers le glossaire. */
+.reader-terms{margin:42px 0 0;padding:20px 22px;border:1px solid #38455c;border-radius:16px;background:#141b27}
+.reader-terms h2{margin:0 0 14px;font:22px/1.25 var(--brand-serif,Georgia,serif);font-weight:400;color:#f1f4fa}
+.reader-terms ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.reader-terms a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #4a5a78;color:#dfe7f5;font-size:14px;text-decoration:none}
+.reader-terms a:hover,.reader-terms a:focus-visible{border-color:#c4f58b;box-shadow:2px 2px 0 #1e3d9a}
+@media print{.reader-terms{display:none}}

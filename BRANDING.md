@@ -59,3 +59,9 @@ L’aperçu Open Graph et Twitter place le trou noir au centre de l’identité 
 ## Pictogrammes de navigation
 
 Neuf SVG originaux dans atlas/app.js, grille 24 × 24 et contour de 1,5 unité : accueil, couches de l’atlas, fiole, orbites, réseau, itinéraire, carnet, livre et boussole. Même plaque de verre 32 px, trait bleu glacé et seconde teinte menthe. L’état actif ajoute un relief cobalt et un repère latéral ; survol et focus partagent le traitement. Les libellés restent visibles et portent les noms accessibles, les SVG sont décoratifs. Zones de navigation de 48 px minimum, aucune police d’icônes ni dépendance supplémentaire. Styles dans atlas/brand.css ; mouvement réduit et couleurs forcées pris en compte.
+
+## Cartes de partage par page
+
+`atlas/share/qNN.png` et `atlas/share/<labo>.png`, 1200 × 630, produites par `scripts/share-cards.py` : panneau cobalt #1e3d9a à gauche (numéro en Menlo, titre en Georgia ivoire, « The42laws » en bas), filet lime #c4f58b, illustration pixel à droite sans flou ni redimensionnement non entier. L’accueil et les autres pages gardent la carte « Horizon noir ».
+
+Illustrations 25 et 26 réexportées le 2026-12-27 depuis la page Figma « Affiches » (nœuds 8:52 et 7:52). Sur la page « Affiches — sans texte », le calque « Aplats et trames » de l’affiche 26 (15:542) se trouve par erreur dans l’affiche 25 : ne pas réexporter ces deux affiches depuis cette page tant qu’il n’a pas été remis en place à (80, 280) dans 15:540.

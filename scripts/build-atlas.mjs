@@ -23,7 +23,7 @@ export function resolveLink(href,source){
  if(local==='METHODE.md')return '/methode/';
  if(local==='sources/README.md')return '/sources/';
  if(/^notes\/[a-z0-9-]+\.md$/.test(local))return '/notes/'+local.slice(6,-3)+'/'+(href.includes('#')?'#'+href.split('#')[1]:'');
- return '/'+local+(href.includes('#')?'#'+href.split('#')[1]:'');
+ return C.canonicalHref('/'+local+(href.includes('#')?'#'+href.split('#')[1]:''));
 }
 export function renderMarkdown(md,source='questions/41.md'){
  const headings=[];let n=0;
@@ -75,6 +75,29 @@ export function checkEssential(e,id,sourceIds){
  text(e.check?.question,110,'check question');text(e.check.answer,220,'check answer');cites(e.check.cites,'check');
  return e;
 }
+// Termes du glossaire réellement employés dans un dossier : d’abord ceux que le glossaire rattache à la question,
+// puis ceux qui reviennent au moins deux fois dans le texte, hors sources et historique des révisions (la mention
+// « assistée par IA » n’est pas un sujet). Mêmes règles de reconnaissance que les renvois du lecteur (AtlasCore.glossaryMatch).
+const EVERYDAY_WORDS=new Set(['elementaire']);
+export function glossaryTerms(glossary,html,id,max=12){
+ const text=html.replace(/<h2[^>]*>(?:<[^>]+>)*\s*Sources vérifiées[\s\S]*$/,' ').replace(/<(h[1-6]|a|code|pre|th)\b[^>]*>[\s\S]*?<\/\1>/g,' ').replace(/<[^>]+>/g,' '),escapeRE=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const names=glossary.flatMap(t=>[t.term,...t.aliases].map(name=>({text:name,id:t.id}))).sort((a,b)=>b.text.length-a.text.length);
+ const re=new RegExp(`(?<![\\p{L}\\p{N}])(${names.map(n=>escapeRE(n.text)).join('|')})(?![\\p{L}\\p{N}])`,'giu');
+ const uses=new Map();for(const [name] of text.matchAll(re)){const term=C.glossaryMatch(names,name)?.id;if(term&&!EVERYDAY_WORDS.has(term))uses.set(term,(uses.get(term)||0)+1);}
+ const found=[...uses].filter(([,count])=>count>1).sort((a,b)=>b[1]-a[1]).map(([term])=>term);
+ return [...new Set([...glossary.filter(t=>t.questions.includes(id)).map(t=>t.id),...found])].slice(0,max);
+}
+// Références citées par la carte « L’essentiel », lues dans le tableau des sources : elles alimentent les citations
+// des données structurées pour les dossiers sans bloc « Références pour commencer ».
+export function essentialSources(essential,sources){
+ const ids=new Set([...essential.points,essential.check].flatMap(p=>p.cites||[]));
+ return [...ids].map(id=>{
+  const cell=sources.match(new RegExp(`^\\| ${id} \\| (.*?) \\| `,'m'))?.[1];if(!cell)throw Error(`Source row missing: ${id}`);
+  const link=cell.match(/^\[(.*)\]\((https:\/\/[^\s]+)\)$/),doi=cell.match(/doi:(10\.\S+?)(?:,|$)/)?.[1];
+  const label=(link?link[1]:cell.replace(/,? (?:doi:|https:\/\/).*$/,'')).replaceAll('*',''),url=link?.[2]||cell.match(/https:\/\/\S+/)?.[0]||(doi?'https://doi.org/'+doi:'');
+  return {label,...(url?{url}:{})};
+ });
+}
 export async function build(){
  await checkSEO();
  const metadata=JSON.parse(await readFile(resolve(root,'content/atlas.json'),'utf8'));
@@ -86,6 +109,9 @@ export async function build(){
   if(!title||!status)throw Error(`Missing question metadata: ${file}`);
   const domain=metadata.domains.find(d=>id>=d.range[0]&&id<=d.range[1]);
   const researched=status!=='À explorer';
+  // Date de première publication : première synthèse déclarée dans l’historique visible de la fiche.
+  const published=md.match(/^- (\d{4}-\d{2}-\d{2}) : première synthèse/m)?.[1]||'';
+  if(researched&&(!published||published>extras.learning[id].revised))throw Error(`Missing or inconsistent publication date in the revision history: ${id}`);
   if(researched&&extras.seo.questions[id].description.startsWith('Question à explorer'))throw Error(`Update the published dossier SEO description in content/seo.json: ${id}`);
   const body=md.slice(md.indexOf('\n## ')+1);
   const match=body.match(/## Sources vérifiées\n([\s\S]*?)(?=\n## |$)/);
@@ -96,7 +122,7 @@ export async function build(){
   if(explorer&&!researched)throw Error(`Explorer without a published dossier: ${id}`);
   const essential=researched?checkEssential(extras.essentiels[id],id,sourceIds):null;
   let short=null;try{const shortFile=`content/${id}-essentiel.md`;short=renderMarkdown(await readFile(resolve(root,shortFile),'utf8'),shortFile);}catch(error){if(error.code!=='ENOENT')throw error;}
-  questions.push({id,title,status,researched,domain:domain.id,domainName:domain.name,color:domain.color,file,answer:extras.answers[id]||null,learning:extras.learning[id]||null,updated:md.match(/^Dernière mise à jour : (.+)$/m)?.[1]||'',html:document.html,headings:document.headings,short,explorer,essential,idea:essential?.idea||null,sources:renderMarkdown(sources,file),sourceCount:sourceIds.length,keywords:[id===41?'Gödel Godel Turing connaissance logique calcul information limites intelligence':'',...metadata.labs.filter(l=>l.questions.includes(id)).map(l=>l.title),...extras.glossary.filter(t=>t.questions.includes(id)).flatMap(t=>[t.term,...t.aliases]),...extras.particles.filter(p=>p.questions.includes(id)).map(p=>p.name)].join(' ')});
+  questions.push({id,title,status,researched,domain:domain.id,domainName:domain.name,color:domain.color,file,answer:extras.answers[id]||null,learning:extras.learning[id]||null,updated:md.match(/^Dernière mise à jour : (.+)$/m)?.[1]||'',published,...(essential&&!extras.answers[id]?{citations:essentialSources(essential,sources)}:{}),terms:researched?glossaryTerms(extras.glossary,(short?.html||'')+document.html,id):[],html:document.html,headings:document.headings,short,explorer,essential,idea:essential?.idea||null,sources:renderMarkdown(sources,file),sourceCount:sourceIds.length,keywords:[id===41?'Gödel Godel Turing connaissance logique calcul information limites intelligence':'',...metadata.labs.filter(l=>l.questions.includes(id)).map(l=>l.title),...extras.glossary.filter(t=>t.questions.includes(id)).flatMap(t=>[t.term,...t.aliases]),...extras.particles.filter(p=>p.questions.includes(id)).map(p=>p.name)].join(' ')});
  }
  for(const [id,a] of Object.entries(extras.answers)){
   const q=questions.find(q=>q.id===Number(id));

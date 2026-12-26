@@ -1,10 +1,10 @@
 # État de reprise
 
-Mis à jour : 2026-11-16
+Mis à jour : 2026-12-27
 Outils : Codex et Claude Code, chacun dans son propre worktree. Ne jamais travailler à deux dans le même arbre.
 Branche principale : main, déployée automatiquement sur https://the42laws.fr par Vercel. Aucun lot en attente.
 
-## État courant (2026-11-16)
+## État courant (2026-12-27)
 
 - Les 42 fiches sont au statut « Synthèse provisoire » : bloc 4 (27 fiches) poussé en 426a6b2 et vérifié en ligne le 2026-11-16. 7 laboratoires, 5 parcours, 73 URL au sitemap.
 - Registre des sources : prochain identifiant libre S672 (S663-S671 : laboratoire Trou noir, 2026-11-16). Réutiliser l’identifiant existant pour une référence identique (S327 = Chou 2010 ; S101 = S349 = Planck 2018 VI, S101 privilégié).
@@ -16,6 +16,16 @@ Branche principale : main, déployée automatiquement sur https://the42laws.fr p
 - Ce fichier garde l’historique sous « Travail réalisé ». L’état ci-dessus prime en cas de contradiction.
 
 ## Travail réalisé
+
+### 2026-12-27 — Claude Code : corrections techniques SEO, sur main
+
+Demande de Teo : « Lance la partie 1 » de l’audit SEO/GEO (liens, maillage, sitemap, images, données structurées, titres, IndexNow), avec push sur main une fois les tests passés.
+
+- Détail des constats et des corrections : SEO-GEO.md, section du 2026-12-27. Règles à respecter ensuite : AI_CONTEXT.md, même date.
+- Illustrations 25 et 26 réparées (la 26 était presque vide en ligne, la 25 portait un fragment étranger) ; cause dans le fichier Figma, non modifié, décrite dans BRANDING.md.
+- Le bloc « Les mots de ce dossier » n’apparaît pas dans 16 dossiers, faute de termes au glossaire : piste d’enrichissement.
+
+Validation locale : build, typecheck, 87 tests, build:public et check:public réussis. Navigateur, 1 211 px et 375 px : dossiers 26 et 33, ancre du glossaire, balises sociales et JSON-LD mis à jour à chaque navigation et au retour, aucun débordement.
 
 ### 2026-11-16 — Claude Code : glossaire, parcours et carte des liens en style pixel, branche claude/pixel-pages
 

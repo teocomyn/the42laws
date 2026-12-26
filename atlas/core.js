@@ -39,9 +39,17 @@
  const seo=typeof module==='object'&&module.exports?require('../content/seo.json'):root.ATLAS_DATA?.seo||{questions:{},routes:{}};
  // Illustration pixel de la question (Figma « The42laws — Affiches pixel », version sans texte).
  function questionArt(id,small=false){return '/atlas/art/q'+String(Number(id)).padStart(2,'0')+(small?'-s':'')+'.png';}
+ // Carte de partage 1200 × 630 (scripts/share-cards.py) : une par question et par laboratoire.
+ function shareCard(key){return '/atlas/share/'+(/^\d+$/.test(key)?'q'+String(Number(key)).padStart(2,'0'):key)+'.png';}
+ // Google tronque les titres longs et affiche déjà le nom du site : la marque n’est ajoutée que si elle tient.
+ const BRAND=' — The42laws',TITLE_MAX=60;
+ function pageTitle(title){return title.length+BRAND.length<=TITLE_MAX?title+BRAND:title;}
  function questionPath(id){const item=seo.questions[Number(id)];return item?'/dossiers/'+item.slug+'/':'/dossiers/'+Number(id)+'/';}
  function questionId(path){const match=String(path).replace(/index\.html$/,'').match(/^\/dossiers\/([^/]+)\/$/);if(!match)return null;if(/^\d+$/.test(match[1])&&seo.questions[Number(match[1])])return Number(match[1]);return Number(Object.keys(seo.questions).find(id=>seo.questions[id].slug===match[1]))||null;}
+ const LAB_HREF=new RegExp('^(?:\\.\\./|/)?('+Object.keys(guideIds).join('|')+')/(?:index\\.html)?([?#].*)?$');
  function canonicalHref(href){
+  const lab=String(href).match(LAB_HREF);
+  if(lab)return '/'+lab[1]+'/'+(lab[2]||'');
   const direct=String(href).match(/^\/?dossiers\/(\d+)(?:\/(?:index\.html)?)?([?#].*)?$/);
   if(direct&&seo.questions[Number(direct[1])])return questionPath(direct[1])+(direct[2]||'');
   const match=String(href).match(/^(?:\.\.\/index\.html|\/(?:index\.html)?|index\.html)?#\/([^?]+)(?:\?(.*))?$/);
@@ -91,6 +99,6 @@
   return cleanState({read:[...a.read,...b.read],saved:[...a.saved,...b.saved],labs:[...a.labs,...b.labs],notes:preferIncoming?{...a.notes,...b.notes}:{...b.notes,...a.notes},experiences:preferIncoming?{...a.experiences,...b.experiences}:{...b.experiences,...a.experiences},last:a.last||b.last});
  }
  function glossaryMatch(names,text){return names.find(n=>normalize(n.text)===normalize(text)&&(!/^[A-Z]{2}$/.test(n.text)||n.text===text));}
- const api={seo,questionPath,questionArt,questionId,glossaryMatch,publicPaths,domainIds,pathIds,isAtlasPath,guideIds,cleanExperience,canonicalHref,locationRoute,normalize,escape,filterQuestions,cleanState,parseRoute,parseNotebookJSON,mergeNotebook};
+ const api={seo,questionPath,questionArt,shareCard,pageTitle,TITLE_MAX,questionId,glossaryMatch,publicPaths,domainIds,pathIds,isAtlasPath,guideIds,cleanExperience,canonicalHref,locationRoute,normalize,escape,filterQuestions,cleanState,parseRoute,parseNotebookJSON,mergeNotebook};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AtlasCore=api;
 })(globalThis);

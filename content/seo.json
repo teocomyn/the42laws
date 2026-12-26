@@ -3,212 +3,254 @@
     "1": {
       "slug": "pourquoi-quelque-chose-plutot-que-rien",
       "title": "Pourquoi quelque chose plutôt que rien ?",
-      "description": "Explorer la question de l’existence : explication, nécessité et fait brut. Une synthèse philosophique provisoire, avec arguments et références."
+      "description": "Explorer la question de l’existence : explication, nécessité et fait brut. Une synthèse philosophique provisoire, avec arguments et références.",
+      "imageAlt": "Cadre en tirets presque vide, avec quelques points épars autour d’un petit carré plein"
     },
     "2": {
       "slug": "neant-absolu",
       "title": "Le néant absolu est-il possible ?",
-      "description": "Le néant absolu est-il cohérent ? Vide physique et néant, Parménide, argument de la soustraction, logique et domaine vide : une synthèse sourcée, sans verdict."
+      "description": "Le néant absolu est-il cohérent ? Vide physique et néant, Parménide, argument de la soustraction, logique et domaine vide : une synthèse sourcée, sans verdict.",
+      "imageAlt": "Trois cadres côte à côte : l’un vide, l’autre rempli de points, le dernier dont le contour lui-même s’efface"
     },
     "3": {
       "slug": "existence-necessaire-contingente",
       "title": "Existence nécessaire ou contingente ?",
-      "description": "Être nécessaire, existence contingente, nécessitarisme : l’argument de Leibniz et Clarke, les objections de Hume et de Kant, la position de Spinoza. Synthèse sourcée."
+      "description": "Être nécessaire ou existence contingente ? L’argument de Leibniz et Clarke, les objections de Hume et de Kant, la position de Spinoza. Synthèse sourcée.",
+      "imageAlt": "Tour de briques à laquelle il manque une brique, posée à côté et colorée en ocre"
     },
     "4": {
       "slug": "pourquoi-cette-realite",
       "title": "Pourquoi cette réalité plutôt qu’une autre ?",
-      "description": "Pourquoi cette réalité plutôt qu’une autre ? Meilleur des mondes de Leibniz, réalisme modal, sélecteurs de Parfit, univers mathématique et effets de sélection, avec leurs limites."
+      "description": "Pourquoi cette réalité plutôt qu’une autre ? Meilleur des mondes de Leibniz, réalisme modal, sélecteurs de Parfit, effets de sélection, et leurs limites.",
+      "imageAlt": "Grille de vingt cases aux motifs différents ; un curseur désigne la seule case ocre"
     },
     "5": {
       "slug": "explication-faits-fondamentaux",
       "title": "Toute chose doit-elle avoir une explication ?",
-      "description": "Principe de raison suffisante ou faits bruts ? Leibniz, Hume, Kant, l’objection de van Inwagen, ce que change la physique quantique, positions de Carroll et de Parfit."
+      "description": "Principe de raison suffisante ou faits bruts ? Leibniz, Hume, Kant, l’objection de van Inwagen, ce que change la physique quantique, et ce qui reste débattu.",
+      "imageAlt": "Chaîne de maillons fixée à un socle et dont le haut se perd en pointillés"
     },
     "6": {
       "slug": "realite-fondamentale",
       "title": "De quoi la réalité est-elle faite ?",
-      "description": "Particules, champs, état quantique, structures ou information : ce que la physique permet de dire du niveau fondamental, et ce qu’aucune expérience ne tranche encore."
+      "description": "Particules, champs, état quantique, structures ou information : ce que la physique dit du niveau fondamental, et ce qu’aucune expérience ne tranche encore.",
+      "imageAlt": "Couches superposées de plus en plus clairsemées, du bloc plein aux pointillés, à côté d’une échelle"
     },
     "7": {
       "slug": "matiere-fondamentale-emergente",
       "title": "La matière est-elle fondamentale ou émergente ?",
-      "description": "La masse vient surtout de l’interaction forte et des particules peuvent n’exister que dans un milieu : en quel sens la matière est dérivée, et ce qui reste une hypothèse."
+      "description": "La masse vient surtout de l’interaction forte et des particules peuvent n’exister que dans un milieu : ce que « matière émergente » veut dire, et ses limites.",
+      "imageAlt": "Sphère faite de zones pleines et vides, au-dessus d’une barre dont seule une petite part est colorée"
     },
     "8": {
       "slug": "information-matiere",
       "title": "L’information est-elle plus fondamentale que la matière ?",
-      "description": "Shannon, principe de Landauer vérifié en laboratoire, borne de Bekenstein, « it from bit » : ce qui est établi sur l’information physique, et ce qui reste une hypothèse."
+      "description": "Shannon, principe de Landauer vérifié en laboratoire, borne de Bekenstein, « it from bit » : ce qui est établi sur l’information, et ce qui reste hypothèse.",
+      "imageAlt": "Rangées de carrés pleins et vides, comme une suite de bits ; l’un d’eux se disperse en points"
     },
     "9": {
       "slug": "espace-fondamental-emergent",
       "title": "L’espace est-il fondamental ou émergent ?",
-      "description": "De Leibniz à l’holographie : pourquoi plusieurs approches de la gravitation quantique tiennent l’espace-temps pour émergent, et ce que les tests permettent de dire."
+      "description": "De Leibniz à l’holographie : pourquoi des approches de la gravitation quantique tiennent l’espace-temps pour émergent, et ce que les tests permettent de dire.",
+      "imageAlt": "Quadrillage régulier qui se défait vers la droite en points reliés entre eux"
     },
     "10": {
       "slug": "temps-entropie-fleche-du-temps",
       "title": "Temps et entropie : pourquoi une direction ?",
-      "description": "Temps, horloges et entropie : comprendre la flèche thermodynamique et ce qui reste ouvert sur les conditions initiales de l’Univers."
+      "description": "Temps, horloges et entropie : comprendre la flèche thermodynamique et ce qui reste ouvert sur les conditions initiales de l’Univers.",
+      "imageAlt": "Sablier dont le sable s’écoule du haut vers le bas"
     },
     "11": {
       "slug": "lois-de-la-nature",
       "title": "Pourquoi existe-t-il des lois de la nature ?",
-      "description": "Pourquoi le monde obéit-il à des lois ? Lectures humienne et nécessitariste, symétries et théorème de Noether, lois émergentes : ce qui est établi et ce qui reste sans réponse."
+      "description": "Pourquoi le monde obéit-il à des lois ? Lectures humienne et nécessitariste, théorème de Noether, lois émergentes : ce qui est établi, ce qui reste ouvert.",
+      "imageAlt": "Pendule dont les positions successives s’estompent, au-dessus d’une onde régulière"
     },
     "12": {
       "slug": "pourquoi-ces-lois-physiques",
       "title": "Pourquoi ces lois physiques plutôt que d’autres ?",
-      "description": "Pourquoi ces lois physiques et pas d’autres ? Unicité, contraintes de cohérence, paysage des cordes et sélection anthropique, universalité : trois réponses, aucune établie."
+      "description": "Pourquoi ces lois physiques et pas d’autres ? Unicité, contraintes de cohérence, paysage des cordes, universalité : plusieurs réponses, aucune établie.",
+      "imageAlt": "Cinq cartes empilées en éventail ; la première montre une courbe en cloche"
     },
     "13": {
       "slug": "mathematiques-et-realite",
       "title": "Pourquoi les mathématiques décrivent-elles le réel ?",
-      "description": "Efficacité des mathématiques en physique : le constat de Wigner (1960), une précision mesurée à 1 partie sur 10¹², les limites hors de la physique et les explications en débat."
+      "description": "Efficacité des mathématiques en physique : le constat de Wigner (1960), une précision de 1 partie sur 10¹², ses limites et les explications en débat.",
+      "imageAlt": "Points alignés sur une courbe en arche dans un repère gradué"
     },
     "14": {
       "slug": "mathematiques-decouvertes-inventees",
       "title": "Les mathématiques sont-elles découvertes ou inventées ?",
-      "description": "Mathématiques découvertes ou inventées ? Platonisme et positions rivales, défis de Benacerraf, indépendance de l’hypothèse du continu, sens du nombre : une question non tranchée."
+      "description": "Mathématiques découvertes ou inventées ? Platonisme et positions rivales, défis de Benacerraf, hypothèse du continu, sens du nombre : question non tranchée.",
+      "imageAlt": "Triangle dont un crayon est en train de tracer le contour"
     },
     "15": {
       "slug": "particules-elementaires-modele-standard",
       "title": "Particules élémentaires : le Modèle standard",
-      "description": "Quarks, leptons et bosons : situer les constituants du Modèle standard, leurs interactions et les limites du mot élémentaire. Sources et expériences."
+      "description": "Quarks, leptons et bosons : situer les constituants du Modèle standard, leurs interactions et les limites du mot élémentaire. Sources et expériences.",
+      "imageAlt": "Trois agrandissements reliés : un atome, son noyau, puis trois quarks dans un cercle"
     },
     "16": {
       "slug": "quatre-interactions-fondamentales",
       "title": "Pourquoi quatre interactions fondamentales ?",
-      "description": "Quatre interactions connues, mais pourquoi quatre ? Unification électrofaible, principe de jauge, grande unification non confirmée et recherches d’une cinquième force."
+      "description": "Quatre interactions connues, mais pourquoi quatre ? Unification électrofaible, principe de jauge, grande unification non confirmée, cinquième force recherchée.",
+      "imageAlt": "Quatre symboles pour les quatre interactions ; des crochets en regroupent deux, puis trois"
     },
     "17": {
       "slug": "constantes-fondamentales",
       "title": "Pourquoi ces valeurs des constantes fondamentales ?",
-      "description": "Pourquoi α ≈ 1/137 ? Constantes dimensionnées et nombres sans dimension, 31 paramètres mesurés, recherches de variation et explications candidates, sans réponse établie."
+      "description": "Pourquoi α ≈ 1/137 ? Nombres sans dimension, 31 paramètres mesurés, recherches de variation et explications candidates, sans réponse établie.",
+      "imageAlt": "Trente et un cadrans dont l’aiguille pointe chacune dans une direction"
     },
     "18": {
       "slug": "mecanique-quantique",
       "title": "Pourquoi la mécanique quantique fonctionne-t-elle ainsi ?",
-      "description": "Pourquoi ce formalisme quantique ? Théorème de Gleason, reconstructions axiomatiques, borne de Tsirelson et tests des alternatives ; les axiomes restent inexpliqués."
+      "description": "Pourquoi ce formalisme quantique ? Théorème de Gleason, reconstructions, borne de Tsirelson et tests des alternatives ; les axiomes restent inexpliqués.",
+      "imageAlt": "Arche de pierre dont la clé de voûte est mise en évidence"
     },
     "19": {
       "slug": "superposition-quantique-mesure",
       "title": "Superposition quantique et mesure : comprendre",
-      "description": "Amplitudes, interférences et décohérence : comprendre la superposition quantique et les questions de la mesure, avec une expérience et des sources."
+      "description": "Amplitudes, interférences et décohérence : comprendre la superposition quantique et les questions de la mesure, avec une expérience et des sources.",
+      "imageAlt": "Expérience des deux fentes : une source, deux ouvertures, des ondes qui se croisent et une figure d’interférence"
     },
     "20": {
       "slug": "determinisme-probabilites",
       "title": "La nature est-elle déterministe ou probabiliste ?",
-      "description": "Déterminisme de Laplace, chaos, dôme de Norton, règle de Born et théorème de Bell : pourquoi la question reste ouverte et dépend de l’interprétation de la mécanique quantique."
+      "description": "Déterminisme de Laplace, chaos, dôme de Norton, règle de Born et théorème de Bell : la question reste ouverte et dépend de l’interprétation quantique.",
+      "imageAlt": "Planche de Galton : des points tombent en triangle et s’empilent en courbe en cloche"
     },
     "21": {
       "slug": "gravitation-quantique",
       "title": "Gravitation quantique : comment unifier les théories ?",
-      "description": "Pourquoi relativité générale et mécanique quantique s’accordent mal, ce que les mesures bornent déjà, et où en est en 2026 le test d’intrication par la gravité, non réalisé."
+      "description": "Pourquoi relativité générale et mécanique quantique s’accordent mal, ce que les mesures bornent déjà, et le test d’intrication par la gravité, non réalisé.",
+      "imageAlt": "Deux portions de pont, l’une pleine, l’autre tramée, séparées par un vide"
     },
     "22": {
       "slug": "espace-temps-quantifie",
       "title": "L’espace-temps est-il quantifié ?",
-      "description": "Longueur de Planck, sens du mot « quantifié », invariance de Lorentz et sursauts gamma : aucun grain d’espace-temps n’est observé à ce jour, et rien n’est exclu en bloc."
+      "description": "Longueur de Planck, sens du mot « quantifié », invariance de Lorentz, sursauts gamma : aucun grain d’espace-temps observé à ce jour, rien d’exclu en bloc.",
+      "imageAlt": "Une source envoie deux ondes vers un écran, l’une lisse, l’autre irrégulière, sur une grille de points"
     },
     "23": {
       "slug": "theorie-du-tout",
       "title": "Théorie du tout : unification et limites",
-      "description": "Que signifie une théorie du tout ? Distinguer unification des interactions, calcul des conséquences et explication totale, avec références et réserves."
+      "description": "Que signifie une théorie du tout ? Distinguer unification des interactions, calcul des conséquences et explication totale, avec références et réserves.",
+      "imageAlt": "Deux lignes fusionnent et entrent, avec une troisième, dans un cadre en tirets ; une quatrième reste dehors"
     },
     "24": {
       "slug": "commencement-univers",
       "title": "L’Univers a-t-il eu un commencement ?",
-      "description": "Une phase chaude et dense il y a environ 13,8 milliards d’années est établie ; un commencement absolu ne l’est pas. Théorèmes, modèles cycliques et limites."
+      "description": "Une phase chaude et dense il y a environ 13,8 milliards d’années est établie ; un commencement absolu ne l’est pas. Théorèmes, modèles cycliques et limites.",
+      "imageAlt": "Pellicule de film dont les premières images se perdent dans le noir"
     },
     "25": {
       "slug": "univers-primordial-conditions-initiales",
       "title": "Univers primordial : quelles conditions initiales ?",
-      "description": "Expansion, état primordial et faible entropie : séparer histoire cosmique étayée et conditions initiales encore ouvertes. Une synthèse sourcée."
+      "description": "Expansion, état primordial et faible entropie : séparer histoire cosmique étayée et conditions initiales encore ouvertes. Une synthèse sourcée.",
+      "imageAlt": "Carte ovale du ciel couverte de taches, à la manière du fond diffus cosmologique"
     },
     "26": {
       "slug": "avant-big-bang",
       "title": "Avant le Big Bang : la question a-t-elle un sens ?",
-      "description": "Que signifie avant le Big Bang ? Distinguer histoire du cosmos, temps et extrapolation vers une origine, avec modèles, références et incertitudes."
+      "description": "Que signifie avant le Big Bang ? Distinguer histoire du cosmos, temps et extrapolation vers une origine, avec modèles, références et incertitudes.",
+      "imageAlt": "Cône qui s’ouvre à partir d’un point unique, précédé de quelques points épars"
     },
     "27": {
       "slug": "univers-fini-infini",
       "title": "L’Univers est-il fini ou infini ?",
-      "description": "L’univers observable est fini ; l’Univers entier, on l’ignore. Courbure mesurée compatible avec zéro, topologie, cercles appariés et limite de l’horizon."
+      "description": "L’univers observable est fini ; l’Univers entier, on l’ignore. Courbure mesurée compatible avec zéro, topologie, cercles appariés et limite de l’horizon.",
+      "imageAlt": "Cadre carré où une trajectoire quitte un bord et réapparaît sur un autre"
     },
     "28": {
       "slug": "multivers",
       "title": "Existe-t-il d’autres univers ?",
-      "description": "Aucun autre univers n’est observé. Quatre sens de « multivers », l’origine de chacun, les tests tentés depuis 2011 et le problème de la mesure."
+      "description": "Aucun autre univers n’est observé. Quatre sens de « multivers », l’origine de chacun, les tests tentés depuis 2011 et le problème de la mesure.",
+      "imageAlt": "Bulles de tailles différentes sur fond noir, autour d’une grande bulle centrale"
     },
     "29": {
       "slug": "matiere-noire-energie-noire",
       "title": "Matière noire et énergie noire : différences",
-      "description": "Matière noire et énergie noire : différences, indices gravitationnels, expansion cosmique, modèle ΛCDM et limites des hypothèses actuelles."
+      "description": "Matière noire et énergie noire : différences, indices gravitationnels, expansion cosmique, modèle ΛCDM et limites des hypothèses actuelles.",
+      "imageAlt": "Amas de galaxies entouré d’arcs lumineux, comme dans une lentille gravitationnelle"
     },
     "30": {
       "slug": "destin-univers",
       "title": "Destin de l’Univers : expansion et scénarios",
-      "description": "Explorer les scénarios d’évolution de l’Univers et leurs hypothèses cosmologiques. Distinguer observations, extrapolations et incertitudes."
+      "description": "Explorer les scénarios d’évolution de l’Univers et leurs hypothèses cosmologiques. Distinguer observations, extrapolations et incertitudes.",
+      "imageAlt": "Étoile qui s’éteint par étapes, du disque brillant au cercle en pointillés"
     },
     "31": {
       "slug": "univers-complexite-vie",
       "title": "Pourquoi l’Univers permet-il complexité et vie ?",
-      "description": "Gravité, étoiles et basse entropie expliquent comment la complexité apparaît ; l’ajustement fin des constantes, ses critiques et quatre lectures restent en débat."
+      "description": "Gravité, étoiles et basse entropie expliquent comment la complexité apparaît ; l’ajustement fin, ses critiques et quatre lectures restent en débat.",
+      "imageAlt": "Une étoile, trois éléments qui s’assemblent et une jeune pousse, reliés par des pointillés"
     },
     "32": {
       "slug": "definition-vie",
       "title": "Qu’est-ce que la vie ? Définitions et limites",
-      "description": "Organisation, métabolisme et évolution : comparer les critères du vivant, leurs usages et leurs limites. Une synthèse provisoire avec références."
+      "description": "Organisation, métabolisme et évolution : comparer les critères du vivant, leurs usages et leurs limites. Une synthèse provisoire avec références.",
+      "imageAlt": "Arbre dont les branches se divisent régulièrement"
     },
     "33": {
       "slug": "origine-vie-abiogenese",
       "title": "Origine de la vie : comprendre l’abiogenèse",
-      "description": "Origine de la vie : ingrédients, protocellules, ARN et hérédité. Ce que montrent les expériences et pourquoi le scénario historique reste ouvert."
+      "description": "Origine de la vie : ingrédients, protocellules, ARN et hérédité. Ce que montrent les expériences et pourquoi le scénario historique reste ouvert.",
+      "imageAlt": "Membrane circulaire en fragments autour d’une double hélice"
     },
     "34": {
       "slug": "vie-rare-inevitable",
       "title": "L’apparition de la vie est-elle rare ou inévitable ?",
-      "description": "Pourquoi la possibilité chimique de la vie ne donne pas sa fréquence : probabilités, biais de sélection et incertitudes, avec références."
+      "description": "Pourquoi la possibilité chimique de la vie ne donne pas sa fréquence : probabilités, biais de sélection et incertitudes, avec références.",
+      "imageAlt": "Vingt-quatre planètes en grille, dont une seule est verte"
     },
     "35": {
       "slug": "vie-extraterrestre",
       "title": "Sommes-nous seuls ? La recherche de vie extraterrestre",
-      "description": "Biosignatures, habitabilité et recherche de vie extraterrestre : distinguer indices, non-détection et preuve. Une synthèse avec sources et limites."
+      "description": "Biosignatures, habitabilité et recherche de vie extraterrestre : distinguer indices, non-détection et preuve. Une synthèse avec sources et limites.",
+      "imageAlt": "Radiotélescope tourné vers un ciel étoilé"
     },
     "36": {
       "slug": "conscience-experience-subjective",
       "title": "Conscience : comprendre l’expérience subjective",
-      "description": "Explorer les définitions de la conscience, ses corrélats et l’expérience subjective. Distinguer observations, modèles et questions encore ouvertes."
+      "description": "Explorer les définitions de la conscience, ses corrélats et l’expérience subjective. Distinguer observations, modèles et questions encore ouvertes.",
+      "imageAlt": "Œil grand ouvert entouré de pointillés"
     },
     "37": {
       "slug": "conscience-processus-physiques",
-      "title": "Pourquoi une expérience subjective accompagne-t-elle le physique ?",
-      "description": "Le problème difficile de la conscience : arguments de Nagel, Levine et Jackson, réponses physicalistes, dualistes et panpsychistes, test de 2025. Aucune ne s’impose."
+      "title": "Problème difficile de la conscience : pourquoi un vécu ?",
+      "description": "Le problème difficile de la conscience : Nagel, Levine et Jackson, réponses physicalistes, dualistes et panpsychistes, test de 2025. Aucune ne s’impose.",
+      "imageAlt": "Chauve-souris claire en vol sur fond noir"
     },
     "38": {
       "slug": "moi-identite-personnelle",
       "title": "Le moi et l’identité personnelle : qu’est-ce qui persiste ?",
-      "description": "Identité personnelle : critères psychologique et biologique, Locke, Hume, Parfit, cerveaux divisés et illusions corporelles. Plusieurs réponses restent défendables."
+      "description": "Identité personnelle : critères psychologique et biologique, Locke, Hume, Parfit, cerveaux divisés, illusions corporelles. Plusieurs réponses se défendent.",
+      "imageAlt": "Silhouette reliée par des pointillés à deux copies, l’une pleine, l’autre tramée"
     },
     "39": {
       "slug": "conscience-intelligence-artificielle",
       "title": "Une intelligence artificielle peut-elle être consciente ?",
-      "description": "Une IA peut-elle être consciente ? Test de Turing, chambre chinoise, méthode des indicateurs, objections liées au support physique. Aucune méthode validée ne tranche."
+      "description": "Une IA peut-elle être consciente ? Test de Turing, chambre chinoise, méthode des indicateurs, support physique. Aucune méthode validée ne tranche.",
+      "imageAlt": "Puce électronique vue de dessus, marquée d’un point rouge au centre"
     },
     "40": {
       "slug": "libre-arbitre",
       "title": "Avons-nous un libre arbitre ?",
-      "description": "Le libre arbitre existe-t-il ? Trois définitions, l’argument de la conséquence, le compatibilisme et ce que mesurent vraiment les expériences de Libet, avec leurs limites."
+      "description": "Le libre arbitre existe-t-il ? Trois définitions, l’argument de la conséquence, le compatibilisme, et ce que mesurent vraiment les expériences de Libet.",
+      "imageAlt": "Chemin qui se sépare vers deux portes, l’une tramée, l’autre ocre"
     },
     "41": {
       "slug": "limites-connaissance-godel-turing",
       "title": "Limites de la connaissance : Gödel, Turing et physique",
-      "description": "Limites de la connaissance : comprendre la portée de Gödel, du calcul et des contraintes physiques sans les transformer en impossibilités universelles."
+      "description": "Limites de la connaissance : comprendre la portée de Gödel, du calcul et des contraintes physiques sans les transformer en impossibilités universelles.",
+      "imageAlt": "Barres montant en escalier dans un cadre ; un carré ocre reste hors du cadre"
     },
     "42": {
       "slug": "sens-valeur-existence",
       "title": "La vie et l’existence ont-elles un sens objectif ?",
-      "description": "La vie a-t-elle un sens objectif ? Sens de la vie et sens dans une vie, loi de Hume, réalisme moral et ses critiques, théories du sens : des positions exposées sans trancher."
+      "description": "La vie a-t-elle un sens objectif ? Sens de la vie et sens dans une vie, loi de Hume, réalisme moral, théories du sens : des positions exposées sans trancher.",
+      "imageAlt": "Boussole dont l’aiguille pointe vers une étoile"
     }
   },
   "routes": {
@@ -314,34 +356,41 @@
     },
     "/neutrino/": {
       "title": "Neutrinos : explorer les oscillations de saveur",
-      "description": "Faites varier énergie et distance pour explorer les oscillations de neutrinos dans un modèle à trois saveurs. Guide, relevés et limites de la simulation."
+      "description": "Faites varier énergie et distance pour explorer les oscillations de neutrinos dans un modèle à trois saveurs. Guide, relevés et limites de la simulation.",
+      "imageAlt": "Trajectoires qui traversent une planète de part en part"
     },
     "/antimatiere/": {
       "title": "Antimatière : annihilation et énergie des photons",
-      "description": "Comparez matière et antimatière, puis explorez l’énergie des photons d’annihilation. Un laboratoire guidé avec réglages, calculs et références."
+      "description": "Comparez matière et antimatière, puis explorez l’énergie des photons d’annihilation. Un laboratoire guidé avec réglages, calculs et références.",
+      "imageAlt": "Une charge négative et une charge positive face à face, et deux photons qui s’éloignent"
     },
     "/photon/": {
       "title": "Photons : interférences et expérience des deux fentes",
-      "description": "Explorez une distribution de détections dans un modèle à une ou deux fentes. Comparez les chemins et l’interférence, avec guide et limites du modèle."
+      "description": "Explorez une distribution de détections dans un modèle à une ou deux fentes. Comparez les chemins et l’interférence, avec guide et limites du modèle.",
+      "imageAlt": "Une source, deux fentes, des ondes qui se croisent et une figure d’interférence"
     },
     "/temps/": {
       "title": "Entropie et flèche du temps : expérience interactive",
-      "description": "Répartissez des objets entre deux urnes et comparez leurs configurations. Une expérience guidée pour distinguer comptage, fluctuations et flèche du temps."
+      "description": "Répartissez des objets entre deux urnes et comparez leurs configurations. Une expérience guidée pour distinguer comptage, fluctuations et flèche du temps.",
+      "imageAlt": "Sablier dont le sable s’écoule du haut vers le bas"
     },
     "/navier-stokes/": {
       "title": "Navier–Stokes : laboratoire de fluides en deux dimensions",
-      "description": "Manipulez un modèle de fluide 2D et comparez la dissipation à une référence. Guide, limites numériques et note datée sur le problème de Navier–Stokes."
+      "description": "Manipulez un modèle de fluide 2D et comparez la dissipation à une référence. Guide, limites numériques et note datée sur le problème de Navier–Stokes.",
+      "imageAlt": "Tourbillons alternés derrière un obstacle rond"
     },
     "/relativite/": {
       "title": "Relativité : comparer les durées de deux horloges",
-      "description": "Comparez les temps propres d’un trajet idéal à vitesse constante. Une expérience guidée de relativité restreinte, avec hypothèses, calculs et relevés."
+      "description": "Comparez les temps propres d’un trajet idéal à vitesse constante. Une expérience guidée de relativité restreinte, avec hypothèses, calculs et relevés.",
+      "imageAlt": "Deux horloges qui n’indiquent pas la même heure"
     },
     "/trou-noir/": {
       "title": "Trou noir : simulation, ombre et échelles physiques",
-      "description": "Tournez autour d’un trou noir dont la lumière suit la relativité générale, changez sa masse et approchez de l’horizon : ombre, marées, Hawking. Limites explicites."
+      "description": "Tournez autour d’un trou noir dont la lumière suit la relativité générale, changez sa masse, approchez de l’horizon. Marées, Hawking et limites explicites.",
+      "imageAlt": "Disque noir entouré d’un halo et traversé par un anneau vu de profil"
     },
     "/notes/navier-stokes-2026/": {
-      "title": "Navier–Stokes et l’annonce d’OpenAI : note de recherche datée",
+      "title": "Navier–Stokes et l’annonce d’OpenAI : note datée",
       "description": "Ce que l’annonce d’OpenAI du 8 septembre 2026 établit sur Navier–Stokes, ce qu’elle ne règle pas encore et où en est la vérification. Note sourcée.",
       "aliases": [
         "/notes/navier-stokes-2026.md"

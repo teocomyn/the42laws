@@ -23,3 +23,29 @@ jobs:
           SITE_URL: https://the42laws.fr
       - run: npm run check:public
       - run: git diff --exit-code -- atlas/data.js atlas/dossiers
+  # Après chaque publication : compare le site produit avant et après le push, attend que Vercel ait publié,
+  # puis signale à IndexNow (Bing) les seules pages dont le contenu a changé.
+  indexnow:
+    needs: site
+    if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: https://the42laws.fr
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:public
+      - name: Produire la version précédente
+        run: |
+          git worktree add --detach ../previous "$BEFORE"
+          ln -s "$PWD/node_modules" ../previous/node_modules
+          npm --prefix ../previous run build:public
+      - run: node scripts/indexnow.mjs ../previous/build/public build/public
