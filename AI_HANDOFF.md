@@ -27,6 +27,8 @@ Demande de Teo : « Lance la partie 1 » de l’audit SEO/GEO (liens, maillage, 
 
 Validation locale : build, typecheck, 87 tests, build:public et check:public réussis. Navigateur, 1 211 px et 375 px : dossiers 26 et 33, ancre du glossaire, balises sociales et JSON-LD mis à jour à chaque navigation et au retour, aucun débordement.
 
+Production : fd24e47 poussé sur main, GitHub Actions run 52026619197 et Vercel réussis. Lecture des 73 URL du sitemap : HTTP 200, contenu identique au build, 50 images de partage distinctes toutes servies, 42 `Article`, 73 `Organization`, 43 `lastmod`, clé IndexNow servie. IndexNow a répondu 202 pour 69 pages (reçu, clé en cours de vérification). Complément : 8 liens des laboratoires relativité, temps et photon passaient encore par d’anciennes adresses numériques ; corrigés, et check:public couvre maintenant les formes `../dossiers/<n>/`.
+
 ### 2026-11-16 — Claude Code : glossaire, parcours et carte des liens en style pixel, branche claude/pixel-pages
 
 Demande de Teo : continuer le style pixel et l’apprentissage simple sur le glossaire, les parcours et la carte.

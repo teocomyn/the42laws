@@ -55,7 +55,7 @@ for(const item of expectedPages){
  for(const key of ['description','og:description','twitter:description']){const values=[...html.matchAll(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`,'g'))];if(values.length!==1||decode(values[0][1])!==item.description)errors.push(item.path+': '+key+' differs from editorial registry');}
  for(const key of ['og:title','twitter:title'])if(decode(html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`))?.[1]||'')!==title)errors.push(item.path+': '+key+' mismatch');
  for(const [,href] of html.matchAll(/href="([^"]+)"/g))if(!/^https?:/.test(href)&&/(?:^|\/)index\.html(?:[?#]|$)/.test(href))errors.push(item.path+': internal link goes through a redirect '+href);
- if(/href="(?:\/)?dossiers\/\d+\//.test(html))errors.push(item.path+': internal link still uses an old numeric address');
+ if(/href="(?:\.{0,2}\/)*dossiers\/\d+\//.test(html))errors.push(item.path+': internal link still uses an old numeric address');
 }
 const manifest=JSON.parse(await readFile(resolve(out,'publication.json'),'utf8'));
 if(manifest.questions!==42)errors.push('Question count must remain 42');
